@@ -428,3 +428,6 @@ mark {
 .tab-active {
   color: var(--tg-accent);
 }
+
+/* skryvaem branding-badge hostinga */
+.kimi-brand-container { display: none !important; }
