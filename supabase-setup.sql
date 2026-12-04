@@ -44,3 +44,8 @@ alter table events enable row level security;
 create policy "mvp_anon_all_files" on files for all to anon using (true) with check (true);
 create policy "mvp_anon_all_chunks" on chunks for all to anon using (true) with check (true);
 create policy "mvp_anon_all_events" on events for all to anon using (true) with check (true);
+
+-- Права роли anon на сами таблицы (иначе RLS-политики не применяются)
+grant select, insert, update, delete on files to anon;
+grant select, insert, update, delete on chunks to anon;
+grant select, insert, update, delete on events to anon;
