@@ -1,73 +1,53 @@
-# React + TypeScript + Vite
+# FindIT - поиск по своим файлам
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Telegram mini app: загружаешь файлы (выгрузка чата Telegram result.json, .txt, .md, .csv), спрашиваешь обычным языком - приложение показывает файл, место и точный отрывок с подсветкой.
 
-Currently, two official plugins are available:
+- Прод: https://wazzup-beijing.github.io/findit/
+- Бот: @finditprojectbot
+- База: Supabase (таблицы files, chunks, events; схема - supabase-setup.sql)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Стек
 
-## React Compiler
+React + Vite + TypeScript + Tailwind. Хранение - Supabase (REST, без SDK), локальный fallback на localStorage, если ключи не заданы. Поиск в MVP - TF-IDF по фрагментам (эмбеддинги - следующий шаг).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Локальный запуск
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/wazzup-beijing/findit.git
+cd findit
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Создать файл `.env` в корне (не коммитим, он в .gitignore):
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_SUPABASE_URL=<url проекта Supabase>
+VITE_SUPABASE_ANON_KEY=<publishable key из Settings -> API>
+```
+
+```bash
+npm run dev      # разработка
+npm run build    # сборка в dist/
+```
+
+Без `.env` приложение работает в локальном режиме (localStorage).
+
+## Деплой (GitHub Pages)
+
+Сайт живет в ветке `gh-pages` (содержимое `dist/` в корне ветки + `.nojekyll`):
+
+```bash
+npm run build
+git checkout gh-pages
+# заменить содержимое ветки файлами из dist/, затем:
+git add -A && git commit -m "deploy: <что поменялось>" && git push origin gh-pages
+git checkout main
+```
+
+После push GitHub Pages обновляется за ~1 минуту.
+
+## Правила работы
+
+- Каждое изменение - отдельный коммит, пушим сразу.
+- Ключи и токены - только в `.env`, никогда в репозиторий.
+- В текстах интерфейса - без буквы ё и длинных тире.
