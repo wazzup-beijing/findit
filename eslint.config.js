@@ -19,5 +19,13 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      // Existing shadcn modules expose variants/hooks alongside their components.
+      // These explicit exports may cause a full dev reload; other mixed exports stay checked.
+      'react-refresh/only-export-components': ['error', {
+        allowConstantExport: true,
+        allowExportNames: ['badgeVariants', 'buttonVariants', 'buttonGroupVariants', 'toggleVariants', 'navigationMenuTriggerStyle', 'useFormField', 'useSidebar', 'useStore'],
+      }],
+    },
   },
 ])
