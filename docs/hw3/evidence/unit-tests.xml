@@ -1,38 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="success, identical repeat, conflicting payload, and owner isolation" time="0.006780" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="concurrent double click starts only one external request" time="0.001013" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="explicit Telegram rejection allows retry with the SAME key" time="0.001602" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="rate limit respects retry_after without another send" time="0.000820" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="network error becomes unknown and cannot resend" time="0.000946" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="server error becomes unknown and cannot resend" time="0.000684" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="malformed response becomes unknown and cannot resend" time="0.000699" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="confirmed delivery survives a server restart" time="0.059880" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="unfinished send recovers to unknown after restart" time="0.059944" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="invalid input never calls Telegram" time="0.000843" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="Telegram signature, expiry, tampering, duplicate keys" time="0.010077" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="HTTP API: authorization, origin, malformed JSON, send, repeat, journal" time="0.065215" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
-	<testcase name="semantic ranking can retrieve without shared words and includes later neighbor" time="0.001342" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="rejects invented citations, unknown sources and unsupported answer structure" time="0.000421" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="RAG completes, caches embeddings and reuses same operation without generation" time="0.013716" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="embedding caches and run logs are isolated by owner" time="0.001204" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="corpus updates invalidate only changed chunks; removed chunks are not retrieved" time="0.001115" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="empty corpus abstains without any model calls" time="0.000513" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="model error is journaled and same operation can be safely retried" time="0.001357" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="unsupported date triggers one corrective generation before accepting answer" time="0.000879" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="local provider blocks cloud endpoints and validates embedding shape" time="0.020667" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="Ollama receives source data separately from system instructions" time="0.000599" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
-	<testcase name="no participants is not a successful hypothesis" time="0.001363" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
-	<testcase name="uses median of individual reductions, retains incomplete participants" time="0.000638" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
-	<testcase name="fast but incorrect answers cannot satisfy success guardrail" time="0.000439" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
-	<testcase name="prevents duplicate conditions, task/order confounding and missing time" time="0.000385" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
-	<testcase name="CSV preserves notes safely and quotes spreadsheet formula input" time="0.000396" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
-	<!-- tests 27 -->
+	<testcase name="cloud API enforces Telegram auth and CORS before touching data" time="0.023876" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="cloud RAG uses real SQL, persists result, caches embeddings and isolates owners" time="0.018860" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="cloud free budget blocks new inference while cached repeats remain available" time="0.003736" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="cloud inference failure is journaled and retries safely with same operation" time="0.003201" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="cloud parallel identical requests generate once" time="0.003055" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="cloud Telegram retries explicit refusal, suppresses duplicate and derives recipient from signature" time="0.004014" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="cloud Telegram uncertain network outcome cannot resend" time="0.003596" classname="test" file="D:\HSE\FindIT\tests\cloud.test.mjs"/>
+	<testcase name="success, identical repeat, conflicting payload, and owner isolation" time="0.006306" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="concurrent double click starts only one external request" time="0.001301" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="explicit Telegram rejection allows retry with the SAME key" time="0.002403" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="rate limit respects retry_after without another send" time="0.001229" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="network error becomes unknown and cannot resend" time="0.001060" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="server error becomes unknown and cannot resend" time="0.001145" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="malformed response becomes unknown and cannot resend" time="0.000881" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="confirmed delivery survives a server restart" time="0.060559" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="unfinished send recovers to unknown after restart" time="0.067164" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="invalid input never calls Telegram" time="0.001086" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="Telegram signature, expiry, tampering, duplicate keys" time="0.009110" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="HTTP API: authorization, origin, malformed JSON, send, repeat, journal" time="0.055448" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="public Pages client: CORS preflight, signed auth, rejected origins and bounded model concurrency" time="0.018056" classname="test" file="D:\HSE\FindIT\tests\integration.test.mjs"/>
+	<testcase name="semantic ranking can retrieve without shared words and includes later neighbor" time="0.001313" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="rejects invented citations, unknown sources and unsupported answer structure" time="0.000401" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="RAG completes, caches embeddings and reuses same operation without generation" time="0.013057" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="embedding caches and run logs are isolated by owner" time="0.001521" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="corpus updates invalidate only changed chunks; removed chunks are not retrieved" time="0.000990" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="empty corpus abstains without any model calls" time="0.000426" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="model error is journaled and same operation can be safely retried" time="0.000969" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="unsupported date triggers one corrective generation before accepting answer" time="0.000847" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="local provider blocks cloud endpoints and validates embedding shape" time="0.019113" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="Ollama receives source data separately from system instructions" time="0.000884" classname="test" file="D:\HSE\FindIT\tests\rag.test.mjs"/>
+	<testcase name="no participants is not a successful hypothesis" time="0.000920" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
+	<testcase name="uses median of individual reductions, retains incomplete participants" time="0.000583" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
+	<testcase name="fast but incorrect answers cannot satisfy success guardrail" time="0.000464" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
+	<testcase name="prevents duplicate conditions, task/order confounding and missing time" time="0.000420" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
+	<testcase name="CSV preserves notes safely and quotes spreadsheet formula input" time="0.000522" classname="test" file="D:\HSE\FindIT\tests\study.test.mjs"/>
+	<!-- tests 35 -->
 	<!-- suites 0 -->
-	<!-- pass 27 -->
+	<!-- pass 35 -->
 	<!-- fail 0 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 370.4286 -->
+	<!-- duration_ms 379.7447 -->
 </testsuites>

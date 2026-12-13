@@ -56,7 +56,9 @@ p(f"<b>Факт:</b> участников {study['summary']['participants']}, п
 p('Ограничения, затраты и следующий шаг', heading)
 p('Маленький учебный корпус, возможны неполные и смыслово неверные ответы даже с настоящей цитатой; PDF/DOCX пока не поддерживаются. Доступ новой версии - локальный. Платные API и хостинг: <b>0 руб.</b>; модели около 3.7 ГБ, электричество/интернет отдельно не измерялись. Следующий шаг: 4-6 реальных прогонов, независимый набор вопросов, подтверждение личного вклада и доступ проверяющему.')
 p('<b>Вклад и ИИ.</b> Представитель команды передал материалы, уточнил RAG, выбрал бесплатную Ollama и предоставил тестовые доступы. Codex реализовал код, тесты, запуск и материалы. Личный вклад трех участников именно в ДЗ3 пока не подтвержден; исторические роли ДЗ1 не приписаны повторно.', small)
-p('Проверка: <link href="http://127.0.0.1:3001/" color="#176a94">http://127.0.0.1:3001/</link>; docs/hw3/SUBMISSION.md, RESULTS.md и evidence/*.json. Публичная RAG-версия и push коммитов пока не выполнены.', small)
+published = (OUT / 'evidence/deployment.json').exists()
+deployment_note = 'Публичная версия и кнопка бота обновлены; см. evidence/deployment.json.' if published else 'Исходники опубликованы в main. Облачный backend подготовлен, развертывание ожидает доступов Cloudflare.'
+p('Проверка: <link href="http://127.0.0.1:3001/" color="#176a94">http://127.0.0.1:3001/</link>; docs/hw3/SUBMISSION.md, RESULTS.md и evidence/*.json. ' + deployment_note, small)
 
 doc = SimpleDocTemplate(str(OUT / 'SUMMARY.pdf'), pagesize=A4, rightMargin=36, leftMargin=36, topMargin=30, bottomMargin=28, title='FindIT - ДЗ3: фактический итог', author='Команда FindIT; подготовлено с Codex')
 doc.build(flow)
