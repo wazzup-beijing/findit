@@ -19,6 +19,10 @@
 .study-table { border-collapse: collapse; width: 100%; font-size: .8rem; }
 .study-table td, .study-table th { padding: 8px; text-align: left; border-bottom: 1px solid var(--tg-border); }
 .study-table caption { text-align: left; padding-bottom: 8px; }
+.search-modes { display: flex; flex-wrap: wrap; gap: 12px; border: 1px solid var(--tg-border); border-radius: 12px; padding: 12px; }
+.search-modes label { font-size: .85rem; display: flex; gap: 6px; align-items: center; }
+.rag-answer { border-left: 3px solid var(--tg-accent); }
+.rag-answer p { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* FindIT: тема в стиле Telegram (темная), мобильный мини-апп */
 

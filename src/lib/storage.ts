@@ -145,6 +145,7 @@ class SupabaseAdapter implements Storage {
 }
 
 export function createStorage(): Storage {
+  if (import.meta.env.VITE_STORAGE_MODE === 'local') return new LocalStorageAdapter()
   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
   const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
   if (url && key) return new SupabaseAdapter({ supabaseUrl: url, supabaseKey: key })

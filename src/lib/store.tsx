@@ -4,6 +4,7 @@ import { getTgContext, type TgContext } from './telegram'
 import { parseFile, chunkText } from './parser'
 import { searchChunks, type SearchHit } from './search'
 import { DEMO_FILES } from './demo-data'
+import { ragRequest, type RagResponse, type SearchMode } from './rag'
 
 function uid() {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
@@ -15,6 +16,8 @@ export interface QueryResult {
   hits: (SearchHit & { fileName: string })[]
   durationMs: number
   createdAt: string
+  mode: SearchMode
+  rag?: RagResponse
 }
 
 interface StoreState {
@@ -29,7 +32,7 @@ interface StoreState {
   uploadFiles: (files: FileList | File[]) => Promise<void>
   uploadDemo: () => Promise<void>
   removeFile: (fileId: string) => Promise<void>
-  ask: (question: string) => Promise<void>
+  ask: (question: string, mode: SearchMode, operationId?: string) => Promise<void>
   clearError: () => void
   reload: () => Promise<void>
 }
@@ -140,7 +143,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         void started
       }
     },
-    [saveParsed, reload, fail, logEvent],
+    [saveParsed, reload, fail],
   )
 
   const uploadDemo = useCallback(async () => {
@@ -176,7 +179,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   )
 
   const ask = useCallback(
-    async (question: string) => {
+    async (question: string, mode: SearchMode, operationId: string = crypto.randomUUID()) => {
       const q = question.trim()
       if (!q) {
         fail('Напишите вопрос текстом - пустой запрос искать не умеем.', { reason: 'empty_query' })
@@ -188,11 +191,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       try {
         const [chunks, freshFiles] = await Promise.all([storage.listChunks(tg.userId), storage.listFiles(tg.userId)])
         const names = new Map(freshFiles.map((f) => [f.id, f.name]))
-        const hits = searchChunks(q, chunks, names).map((h) => ({ ...h, fileName: names.get(h.chunk.file_id) ?? 'без имени' }))
+        const rag = mode === 'rag' ? await ragRequest<RagResponse>('ask', {
+          operationId,
+          question: q,
+          chunks: chunks.filter(c => names.has(c.file_id)).map(c => ({ id: c.id, fileId: c.file_id, fileName: names.get(c.file_id), idx: c.idx, text: c.text })),
+        }) : undefined
+        const hits = rag ? rag.citations.map(c => ({
+          chunk: { id: c.chunkId, file_id: c.fileId, user_id: tg.userId, idx: c.chunkIndex, text: c.quote },
+          fileName: c.fileName, score: 1, excerpt: c.quote, position: `${c.sourceId} · фрагмент ${c.chunkIndex + 1}`,
+        })) : searchChunks(q, chunks, names).map((h) => ({ ...h, fileName: names.get(h.chunk.file_id) ?? 'без имени' }))
         const durationMs = Math.round(performance.now() - t0)
-        await logEvent('query', { question: q, chunks_total: chunks.length }, durationMs)
-        await logEvent(hits.length ? 'query_hit' : 'query_miss', { question: q, hits: hits.length })
-        const result: QueryResult = { id: uid(), question: q, hits, durationMs, createdAt: new Date().toISOString() }
+        await logEvent('query', { question: q, chunks_total: chunks.length, mode, operation_id: operationId }, durationMs)
+        await logEvent(hits.length ? 'query_hit' : 'query_miss', { question: q, hits: hits.length, mode })
+        const result: QueryResult = { id: operationId, question: q, hits, durationMs, createdAt: new Date().toISOString(), mode, rag }
         setResults((prev) => [result, ...prev])
       } catch (e) {
         fail(`Поиск не сработал: ${(e as Error).message}`, { question: q })
