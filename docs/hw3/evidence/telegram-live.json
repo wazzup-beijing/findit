@@ -1,0 +1,95 @@
+{
+  "kind": "REAL TELEGRAM BOT API — synthetic text, private test recipient",
+  "generatedAt": "2026-12-13T13:17:18.198Z",
+  "request": {
+    "operationId": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+    "question": "Во сколько и где в итоге встреча?",
+    "fileName": "chat-druzya-export.txt",
+    "chunkIndex": 1,
+    "excerpt": "2026-11-29 10:16 | Якель Александр: Принял, значит суббота 18:30, кофейня Точка на Ленина 12"
+  },
+  "failed": {
+    "operationId": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+    "status": "failed",
+    "messageId": null,
+    "error": "Токен бота недействителен. Проверьте настройки сервера.",
+    "attempts": 1,
+    "createdAt": "2026-12-13T13:17:13.758Z",
+    "updatedAt": "2026-12-13T13:17:17.498Z",
+    "retryAt": null,
+    "repeated": false
+  },
+  "sent": {
+    "operationId": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+    "status": "sent",
+    "messageId": 8,
+    "error": null,
+    "attempts": 2,
+    "createdAt": "2026-12-13T13:17:13.758Z",
+    "updatedAt": "2026-12-13T13:17:18.112Z",
+    "retryAt": null,
+    "repeated": false
+  },
+  "repeated": {
+    "operationId": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+    "status": "sent",
+    "messageId": 8,
+    "error": null,
+    "attempts": 2,
+    "createdAt": "2026-12-13T13:17:13.758Z",
+    "updatedAt": "2026-12-13T13:17:18.112Z",
+    "retryAt": null,
+    "repeated": true
+  },
+  "apiResponses": [
+    {
+      "httpStatus": 401,
+      "ok": false,
+      "errorCode": 401
+    },
+    {
+      "httpStatus": 200,
+      "ok": true,
+      "message": {
+        "messageId": 8,
+        "date": 1797167838,
+        "text": "FindIT · сохраненный фрагмент\n\nВопрос: Во сколько и где в итоге встреча?\nИсточник: chat-druzya-export.txt, фрагмент 2\n\n2026-11-29 10:16 | Якель Александр: Принял, значит суббота 18:30, кофейня Точка на Ленина 12\n\nОперация: hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+        "chatType": "private"
+      }
+    }
+  ],
+  "externalCalls": 2,
+  "duplicateSuppressed": true,
+  "journal": [
+    {
+      "seq": 5,
+      "operation_id": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+      "event": "repeat_suppressed",
+      "at": "2026-12-13T13:17:18.175Z"
+    },
+    {
+      "seq": 4,
+      "operation_id": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+      "event": "sent",
+      "at": "2026-12-13T13:17:18.148Z"
+    },
+    {
+      "seq": 3,
+      "operation_id": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+      "event": "retry_started",
+      "at": "2026-12-13T13:17:17.586Z"
+    },
+    {
+      "seq": 2,
+      "operation_id": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+      "event": "failed",
+      "at": "2026-12-13T13:17:17.532Z"
+    },
+    {
+      "seq": 1,
+      "operation_id": "hw3-telegram-26feafa9-3cde-40fb-9f66-644e3af99fc9",
+      "event": "send_started",
+      "at": "2026-12-13T13:17:13.760Z"
+    }
+  ]
+}
