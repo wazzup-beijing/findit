@@ -1,3 +1,5 @@
+import { apiUrl } from './api'
+
 export interface DeliveryInput {
   operationId: string
   question: string
@@ -19,7 +21,7 @@ export interface DeliveryOperation {
 }
 
 async function request<T>(path: string, input?: DeliveryInput): Promise<T> {
-  const res = await fetch(`/api/integration/${path}`, {
+  const res = await fetch(apiUrl(`integration/${path}`), {
     method: input ? 'POST' : 'GET',
     headers: {
       'Content-Type': 'application/json',

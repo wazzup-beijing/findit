@@ -1,3 +1,5 @@
+import { apiUrl } from './api'
+
 export type SearchMode = 'rag' | 'lexical'
 
 export interface RagResponse {
@@ -16,7 +18,7 @@ export interface RagResponse {
 }
 
 export async function ragRequest<T>(path: string, input?: unknown): Promise<T> {
-  const res = await fetch(`/api/rag/${path}`, {
+  const res = await fetch(apiUrl(`rag/${path}`), {
     method: input ? 'POST' : 'GET',
     headers: { 'Content-Type': 'application/json', 'X-Telegram-Init-Data': window.Telegram?.WebApp?.initData ?? '' },
     body: input ? JSON.stringify(input) : undefined,

@@ -17,7 +17,11 @@ export function createApp(config = {}) {
   const host = config.host ?? process.env.HOST ?? '127.0.0.1'
   if (demo && !['127.0.0.1', 'localhost', '::1'].includes(host)) throw new Error('Demo mode must bind to loopback only.')
   const integration = config.integration ?? createIntegration({ dbPath: process.env.FINDIT_DB_PATH || resolve(root, '.local/integration.sqlite'), token })
-  const rag = config.rag ?? createRag({ provider: createOllama({ baseUrl: process.env.OLLAMA_BASE_URL, embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL, chatModel: process.env.OLLAMA_CHAT_MODEL }), dbPath: resolve(root, '.local/rag.sqlite') })
+  const rag = config.rag ?? createRag({ provider: createOllama({ baseUrl: process.env.OLLAMA_BASE_URL, embeddingModel: process.env.OLLAMA_EMBEDDING_MODEL, chatModel: process.env.OLLAMA_CHAT_MODEL }), dbPath: process.env.FINDIT_RAG_DB_PATH || resolve(root, '.local/rag.sqlite') })
+  const publicOrigin = config.publicOrigin ?? process.env.PUBLIC_ORIGIN
+  const extraOrigins = config.allowedOrigins ?? (process.env.FINDIT_ALLOWED_ORIGINS ?? '').split(',').filter(Boolean)
+  const maxRagRequests = config.maxRagRequests ?? 1
+  let activeRagRequests = 0
   const dist = resolve(root, 'dist')
   const json = (res, code, body) => {
     res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' })
@@ -26,12 +30,22 @@ export function createApp(config = {}) {
   const server = createServer(async (req, res) => {
     try {
       const path = new URL(req.url, 'http://localhost').pathname
+      if (path.startsWith('/api/')) {
+        const origin = req.headers.origin
+        const allowed = new Set([publicOrigin || `http://${req.headers.host}`, ...extraOrigins])
+        if (origin && !allowed.has(origin)) return json(res, 403, { error: 'Запрос с другого сайта запрещен.' })
+        if (origin) {
+          res.setHeader('Access-Control-Allow-Origin', origin)
+          res.setHeader('Vary', 'Origin')
+        }
+        if (req.method === 'OPTIONS') {
+          res.writeHead(204, { 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Telegram-Init-Data', 'Access-Control-Max-Age': '600' })
+          return res.end()
+        }
+      }
       if (path === '/api/integration/status' && req.method === 'GET') return json(res, 200, { enabled: Boolean(token && (!demo || chatId)), mode: demo ? 'local-demo' : 'telegram', configured: Boolean(token) })
       if (path === '/api/rag/status' && req.method === 'GET') return json(res, 200, await rag.status())
       if (path.startsWith('/api/')) {
-        const origin = req.headers.origin
-        const allowed = process.env.PUBLIC_ORIGIN || `http://${req.headers.host}`
-        if (origin && origin !== allowed) return json(res, 403, { error: 'Запрос с другого сайта запрещен.' })
         let identity
         try {
           const initData = req.headers['x-telegram-init-data']
@@ -51,7 +65,15 @@ export function createApp(config = {}) {
           }
           let input
           try { input = JSON.parse(Buffer.concat(chunks).toString('utf8')) } catch { return json(res, 400, { error: 'Некорректный JSON.' }) }
-          if (path === '/api/rag/ask') return json(res, 200, await rag.ask(identity.owner, input))
+          if (path === '/api/rag/ask') {
+            if (activeRagRequests >= maxRagRequests) {
+              res.setHeader('Retry-After', '5')
+              return json(res, 429, { error: 'Модель сейчас обрабатывает другой вопрос. Подождите несколько секунд и повторите тот же запрос.' })
+            }
+            activeRagRequests++
+            try { return json(res, 200, await rag.ask(identity.owner, input)) }
+            finally { activeRagRequests-- }
+          }
           if (!identity.chatId) return json(res, 400, { error: 'Для отправки в Telegram задайте TELEGRAM_TEST_CHAT_ID на сервере.' })
           return json(res, 200, await integration.send(identity, input))
         }

@@ -169,3 +169,35 @@ test('HTTP API: authorization, origin, malformed JSON, send, repeat, journal', a
     assert.equal(calls, 1)
   } finally { await new Promise(resolve => server.close(resolve)) }
 })
+
+test('public Pages client: CORS preflight, signed auth, rejected origins and bounded model concurrency', async () => {
+  let release, markStarted
+  const started = new Promise(resolve => { markStarted = resolve })
+  const integration = build({ fetchImpl: success })
+  const rag = {
+    close() {}, status: async () => ({ ready: true }), journal: () => ({ operations: [], journal: [] }),
+    async ask(owner) { assert.equal(owner, 'tg-123'); markStarted(); await new Promise(resolve => { release = resolve }); return { answer: 'test' } },
+  }
+  const pages = 'https://wazzup-beijing.github.io'
+  const { server } = createApp({ token: 'test-token', demo: false, integration, rag, publicOrigin: 'https://example.trycloudflare.com', allowedOrigins: [pages] })
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  const url = `http://127.0.0.1:${server.address().port}/api/rag/ask`
+  const headers = { Origin: pages, 'Content-Type': 'application/json', 'X-Telegram-Init-Data': signedInit('test-token') }
+  try {
+    const preflight = await fetch(url, { method: 'OPTIONS', headers: { Origin: pages, 'Access-Control-Request-Headers': 'content-type,x-telegram-init-data' } })
+    assert.equal(preflight.status, 204)
+    assert.equal(preflight.headers.get('access-control-allow-origin'), pages)
+    assert.equal((await fetch(url, { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } })).status, 403)
+    assert.equal((await fetch(url, { method: 'POST', headers: { Origin: pages, 'Content-Type': 'application/json' }, body: '{}' })).status, 401)
+    const first = fetch(url, { method: 'POST', headers, body: '{}' })
+    await started
+    const second = await fetch(url, { method: 'POST', headers, body: '{}' })
+    assert.equal(second.status, 429)
+    assert.equal(second.headers.get('retry-after'), '5')
+    release()
+    const response = await first
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('access-control-allow-origin'), pages)
+    assert.equal((await response.json()).answer, 'test')
+  } finally { await new Promise(resolve => server.close(resolve)) }
+})
