@@ -151,7 +151,8 @@ test('Telegram signature, expiry, tampering, duplicate keys', () => {
 test('HTTP API: authorization, origin, malformed JSON, send, repeat, journal', async () => {
   let calls = 0
   const integration = build({ fetchImpl: async () => { calls++; return success() } })
-  const { server } = createApp({ token: 'test-token', demo: false, integration })
+  const rag = { close() {}, status: async () => ({ ready: true }), journal: () => ({ operations: [], journal: [] }) }
+  const { server } = createApp({ token: 'test-token', demo: false, integration, rag })
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
   const base = `http://127.0.0.1:${server.address().port}`
   const headers = { 'Content-Type': 'application/json', 'X-Telegram-Init-Data': signedInit('test-token') }

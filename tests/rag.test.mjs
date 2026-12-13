@@ -109,6 +109,25 @@ test('model error is journaled and same operation can be safely retried', async 
   } finally { rag.close() }
 })
 
+test('unsupported date triggers one corrective generation before accepting answer', async () => {
+  const { provider } = fixture()
+  let calls = 0
+  provider.generate = async (_question, sources, correction) => {
+    calls++
+    const source = sources.find(s => s.text.includes('18:30'))
+    assert.equal(correction === true, calls === 2)
+    return { output: { answer: calls === 1 ? '28 ноября в 18:30' : 'В 18:30', insufficientEvidence: false, citations: [{ sourceId: source.sourceId, quote: 'встреча переносится на 18:30.' }] }, usage: { promptTokens: 10, outputTokens: 5 } }
+  }
+  const rag = createRag({ provider })
+  try {
+    const result = await rag.ask('owner1', input)
+    assert.equal(result.answer, 'В 18:30')
+    assert.equal(calls, 2)
+    assert.equal(result.usage.promptTokens, 20)
+    assert.ok(rag.journal('owner1').journal.some(e => e.event === 'validation_retry'))
+  } finally { rag.close() }
+})
+
 test('local provider blocks cloud endpoints and validates embedding shape', async () => {
   assert.throws(() => createOllama({ baseUrl: 'https://paid-api.example' }), /locally/)
   const provider = createOllama({ fetchImpl: async () => new Response(JSON.stringify({ embeddings: [[0, 0]] })) })

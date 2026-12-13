@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-13T13:21:52.562Z",
+  "browser": "Microsoft Edge headless",
+  "viewport": "375x812",
+  "passed": true,
+  "assertions": [
+    "4 local demo files",
+    "TF-IDF results",
+    "real RAG answer 18:30",
+    "Telegram action visible",
+    "empty study is not confirmed",
+    "synthetic study entry persists across reload",
+    "CSV download",
+    "fixture removal",
+    "no horizontal overflow",
+    "no uncaught page errors"
+  ],
+  "humanParticipants": 0,
+  "note": "Temporary isolated browser profile; P99 is a synthetic UI fixture and was removed. No Telegram message was sent by this UI check."
+}
