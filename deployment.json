@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "4449b3bee840ee7df108adaa8ad3c93ca21b5ead",
+  "apiBaseUrl": "https://findit-api.findit-397a8bd6.workers.dev",
+  "pagesUrl": "https://wazzup-beijing.github.io/findit/",
+  "builtAt": "2026-12-13T14:34:29.740Z",
+  "auth": "signed-telegram-initData",
+  "compute": "Cloudflare Workers AI, no local computer dependency",
+  "availability": "Subject to free Cloudflare quotas; no paid plan enabled."
+}
