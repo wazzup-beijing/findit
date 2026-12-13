@@ -1,0 +1,14 @@
+{
+  "planVersion": "2026-12-13-rag-v2",
+  "dataSource": "No human participants yet; no synthetic observations included",
+  "trials": [],
+  "summary": {
+    "participants": 0,
+    "completePairs": 0,
+    "accuracyA": null,
+    "accuracyB": null,
+    "accuracyGain": null,
+    "criterionReached": null,
+    "conclusion": "Гипотеза не проверена: нет фактических пользовательских замеров."
+  }
+}

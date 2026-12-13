@@ -28,6 +28,8 @@ try {
   await page.locator('.rag-answer').first().waitFor({ timeout: 240000 })
   const ragAnswer = await page.locator('.rag-answer').first().innerText()
   assert.ok(ragAnswer.includes('18:30'), ragAnswer)
+  assert.ok(ragAnswer.includes('Ленина') && ragAnswer.includes('12'), ragAnswer)
+  assert.ok(!ragAnswer.includes('28 ноября'), ragAnswer)
   assert.ok(await page.getByRole('button', { name: 'Сохранить в Telegram' }).first().isVisible())
   await page.screenshot({ path: 'docs/hw3/evidence/ui-rag-mobile.png', fullPage: true })
   await page.getByRole('button', { name: 'Проверка', exact: true }).click()

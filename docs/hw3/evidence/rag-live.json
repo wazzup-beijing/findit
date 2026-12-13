@@ -1,7 +1,7 @@
 {
   "kind": "REAL LOCAL MODEL CHECK — NO HUMAN PARTICIPANTS",
-  "generatedAt": "2026-12-13T13:21:32.042Z",
-  "runId": "c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+  "generatedAt": "2026-12-13T13:29:00.644Z",
+  "runId": "6b70eee6-3ca9-47ae-9845-99d88984aa75",
   "corpus": {
     "synthetic": true,
     "files": 4,
@@ -71,7 +71,7 @@
       "file": "chat-druzya-export.txt",
       "ragPassed": true,
       "lexicalContainsExpectedFact": false,
-      "lexicalMs": 0.7864999999999895,
+      "lexicalMs": 0.8589000000000055,
       "lexical": [
         {
           "chunk": {
@@ -87,7 +87,7 @@
         }
       ],
       "rag": {
-        "operationId": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-0",
+        "operationId": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
         "answer": "В субботу 18:30 в кофейне «Точка» на Ленина, 12",
         "insufficientEvidence": false,
         "citations": [
@@ -97,7 +97,7 @@
             "fileId": "f-0",
             "fileName": "chat-druzya-export.txt",
             "chunkIndex": 0,
-            "quote": "2026-11-28 19:07 | Якель Александр: Согласен, кофейня Точка в 18:00 в субботу. Возьму настолки"
+            "quote": "Согласен, кофейня Точка в 18:00 в субботу. Возьму настолки"
           },
           {
             "sourceId": "S1",
@@ -105,7 +105,7 @@
             "fileId": "f-0",
             "fileName": "chat-druzya-export.txt",
             "chunkIndex": 0,
-            "quote": "2026-11-29 10:15 | Семин Роман: Напоминаю: встреча переносится на 18:30, Андрей задерживается с работы"
+            "quote": "Напоминаю: встреча переносится на 18:30, Андрей задерживается с работы"
           },
           {
             "sourceId": "S2",
@@ -113,7 +113,7 @@
             "fileId": "f-0",
             "fileName": "chat-druzya-export.txt",
             "chunkIndex": 1,
-            "quote": "2026-11-29 10:16 | Якель Александр: Принял, значит суббота 18:30, кофейня Точка на Ленина 12"
+            "quote": "Принял, значит суббота 18:30, кофейня Точка на Ленина 12"
           }
         ],
         "sources": [
@@ -148,14 +148,14 @@
             "semantic": 0.5613340968778431
           }
         ],
-        "durationMs": 2534,
+        "durationMs": 2117,
         "indexedChunks": 7,
         "newEmbeddings": 0,
         "chatModel": "qwen3:4b",
         "embeddingModel": "bge-m3",
         "usage": {
-          "promptTokens": 1099,
-          "outputTokens": 265
+          "promptTokens": 1130,
+          "outputTokens": 197
         },
         "repeated": false
       },
@@ -176,13 +176,13 @@
         "28 ноября"
       ],
       "file": "chat-druzya-export.txt",
-      "ragPassed": false,
+      "ragPassed": true,
       "lexicalContainsExpectedFact": false,
-      "lexicalMs": 0.21410000000014406,
+      "lexicalMs": 0.1999999999998181,
       "lexical": [],
       "rag": {
-        "operationId": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-1",
-        "answer": "в субботу 18:30",
+        "operationId": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "answer": "В итоге посиделки перенесли на 18:30 в кофейню \"Точка\" на Ленина, 12",
         "insufficientEvidence": false,
         "citations": [
           {
@@ -191,7 +191,7 @@
             "fileId": "f-0",
             "fileName": "chat-druzya-export.txt",
             "chunkIndex": 0,
-            "quote": "Напоминаю: встреча переносится на 18:30, Андрей задерживается с работы"
+            "quote": "2026-11-29 10:15 | Семин Роман: Напоминаю: встреча переносится на 18:30, Андрей задерживается с работы"
           },
           {
             "sourceId": "S2",
@@ -199,7 +199,7 @@
             "fileId": "f-0",
             "fileName": "chat-druzya-export.txt",
             "chunkIndex": 1,
-            "quote": "Принял, значит суббота 18:30, кофейня Точка на Ленина 12"
+            "quote": "2026-11-29 10:16 | Якель Александр: Принял, значит суббота 18:30, кофейня Точка на Ленина 12"
           }
         ],
         "sources": [
@@ -234,14 +234,14 @@
             "semantic": 0.47466618176586167
           }
         ],
-        "durationMs": 3107,
+        "durationMs": 1975,
         "indexedChunks": 7,
         "newEmbeddings": 0,
         "chatModel": "qwen3:4b",
         "embeddingModel": "bge-m3",
         "usage": {
-          "promptTokens": 2320,
-          "outputTokens": 343
+          "promptTokens": 1144,
+          "outputTokens": 202
         },
         "repeated": false
       }
@@ -256,7 +256,7 @@
       "file": "konspekt-kursovaya.md",
       "ragPassed": true,
       "lexicalContainsExpectedFact": false,
-      "lexicalMs": 0.19310000000041327,
+      "lexicalMs": 0.23910000000068976,
       "lexical": [
         {
           "chunk": {
@@ -272,7 +272,7 @@
         }
       ],
       "rag": {
-        "operationId": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-2",
+        "operationId": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
         "answer": "Консультация с научруком по вторникам в 16:00, аудитория 305.",
         "insufficientEvidence": false,
         "citations": [
@@ -317,13 +317,13 @@
             "semantic": 0.44608260268076816
           }
         ],
-        "durationMs": 1056,
+        "durationMs": 1155,
         "indexedChunks": 7,
         "newEmbeddings": 0,
         "chatModel": "qwen3:4b",
         "embeddingModel": "bge-m3",
         "usage": {
-          "promptTokens": 878,
+          "promptTokens": 909,
           "outputTokens": 104
         },
         "repeated": false
@@ -337,7 +337,7 @@
       "file": "konspekt-kursovaya.md",
       "ragPassed": true,
       "lexicalContainsExpectedFact": true,
-      "lexicalMs": 0.20269999999982247,
+      "lexicalMs": 0.259900000000016,
       "lexical": [
         {
           "chunk": {
@@ -353,7 +353,7 @@
         }
       ],
       "rag": {
-        "operationId": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-3",
+        "operationId": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
         "answer": "До 15 декабря",
         "insufficientEvidence": false,
         "citations": [
@@ -398,13 +398,13 @@
             "semantic": 0.4386300561916989
           }
         ],
-        "durationMs": 814,
+        "durationMs": 1064,
         "indexedChunks": 7,
         "newEmbeddings": 0,
         "chatModel": "qwen3:4b",
         "embeddingModel": "bge-m3",
         "usage": {
-          "promptTokens": 872,
+          "promptTokens": 903,
           "outputTokens": 76
         },
         "repeated": false
@@ -417,7 +417,7 @@
       "mustAbstain": true,
       "ragPassed": true,
       "lexicalContainsExpectedFact": false,
-      "lexicalMs": 0.22139999999944848,
+      "lexicalMs": 0.47920000000067375,
       "lexical": [
         {
           "chunk": {
@@ -457,7 +457,7 @@
         }
       ],
       "rag": {
-        "operationId": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-4",
+        "operationId": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
         "answer": "В загруженных материалах недостаточно данных для подтвержденного ответа.",
         "insufficientEvidence": true,
         "citations": [],
@@ -493,13 +493,13 @@
             "semantic": 0.4647202668210653
           }
         ],
-        "durationMs": 597,
+        "durationMs": 747,
         "indexedChunks": 7,
         "newEmbeddings": 0,
         "chatModel": "qwen3:4b",
         "embeddingModel": "bge-m3",
         "usage": {
-          "promptTokens": 1102,
+          "promptTokens": 1133,
           "outputTokens": 39
         },
         "repeated": false
@@ -507,7 +507,7 @@
     }
   ],
   "summary": {
-    "ragPassed": 4,
+    "ragPassed": 5,
     "cases": 5,
     "lexicalContainsExpectedFact": 1
   },
@@ -517,9 +517,15 @@
     "failedJournal": {
       "operations": [
         {
-          "id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
           "status": "failed",
           "error": "Ollama недоступна или превышен лимит ожидания. Запустите локальные модели и повторите запрос.",
+          "at": "2026-12-13T13:28:58.485Z"
+        },
+        {
+          "id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "status": "completed",
+          "error": null,
           "at": "2026-12-13T13:21:29.410Z"
         },
         {
@@ -542,6 +548,54 @@
         }
       ],
       "journal": [
+        {
+          "seq": 34,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "failed",
+          "at": "2026-12-13T13:28:58.632Z"
+        },
+        {
+          "seq": 33,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "index_ready:7:new=0",
+          "at": "2026-12-13T13:28:58.575Z"
+        },
+        {
+          "seq": 32,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "request_started",
+          "at": "2026-12-13T13:28:58.535Z"
+        },
+        {
+          "seq": 31,
+          "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "event": "completed",
+          "at": "2026-12-13T13:21:31.986Z"
+        },
+        {
+          "seq": 30,
+          "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "event": "answer_validated",
+          "at": "2026-12-13T13:21:31.905Z"
+        },
+        {
+          "seq": 29,
+          "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "event": "retrieved:3",
+          "at": "2026-12-13T13:21:29.673Z"
+        },
+        {
+          "seq": 28,
+          "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "event": "index_ready:7:new=0",
+          "at": "2026-12-13T13:21:29.636Z"
+        },
+        {
+          "seq": 27,
+          "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+          "event": "request_started",
+          "at": "2026-12-13T13:21:29.611Z"
+        },
         {
           "seq": 26,
           "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
@@ -700,10 +754,16 @@
         }
       ]
     },
-    "recoveredOperation": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
+    "recoveredOperation": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
     "recovered": true,
     "journal": {
       "operations": [
+        {
+          "id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "status": "completed",
+          "error": null,
+          "at": "2026-12-13T13:28:58.485Z"
+        },
         {
           "id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
           "status": "completed",
@@ -730,6 +790,54 @@
         }
       ],
       "journal": [
+        {
+          "seq": 39,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "completed",
+          "at": "2026-12-13T13:29:00.593Z"
+        },
+        {
+          "seq": 38,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "answer_validated",
+          "at": "2026-12-13T13:29:00.530Z"
+        },
+        {
+          "seq": 37,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "retrieved:3",
+          "at": "2026-12-13T13:28:58.770Z"
+        },
+        {
+          "seq": 36,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "index_ready:7:new=0",
+          "at": "2026-12-13T13:28:58.719Z"
+        },
+        {
+          "seq": 35,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "request_started",
+          "at": "2026-12-13T13:28:58.691Z"
+        },
+        {
+          "seq": 34,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "failed",
+          "at": "2026-12-13T13:28:58.632Z"
+        },
+        {
+          "seq": 33,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "index_ready:7:new=0",
+          "at": "2026-12-13T13:28:58.575Z"
+        },
+        {
+          "seq": 32,
+          "operation_id": "fault-6b70eee6-3ca9-47ae-9845-99d88984aa75",
+          "event": "request_started",
+          "at": "2026-12-13T13:28:58.535Z"
+        },
         {
           "seq": 31,
           "operation_id": "fault-c0ddffdd-71cc-4b86-b7c0-66bb0a288849",
@@ -922,6 +1030,36 @@
   "journal": {
     "operations": [
       {
+        "id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
+        "status": "completed",
+        "error": null,
+        "at": "2026-12-13T13:28:57.615Z"
+      },
+      {
+        "id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
+        "status": "completed",
+        "error": null,
+        "at": "2026-12-13T13:28:56.464Z"
+      },
+      {
+        "id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
+        "status": "completed",
+        "error": null,
+        "at": "2026-12-13T13:28:55.222Z"
+      },
+      {
+        "id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "status": "completed",
+        "error": null,
+        "at": "2026-12-13T13:28:53.158Z"
+      },
+      {
+        "id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "status": "completed",
+        "error": null,
+        "at": "2026-12-13T13:28:50.874Z"
+      },
+      {
         "id": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-4",
         "status": "completed",
         "error": null,
@@ -1043,6 +1181,162 @@
       }
     ],
     "journal": [
+      {
+        "seq": 131,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
+        "event": "completed",
+        "at": "2026-12-13T13:28:58.426Z"
+      },
+      {
+        "seq": 130,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
+        "event": "answer_withheld",
+        "at": "2026-12-13T13:28:58.368Z"
+      },
+      {
+        "seq": 129,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
+        "event": "retrieved:3",
+        "at": "2026-12-13T13:28:57.754Z"
+      },
+      {
+        "seq": 128,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
+        "event": "index_ready:7:new=0",
+        "at": "2026-12-13T13:28:57.698Z"
+      },
+      {
+        "seq": 127,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-4",
+        "event": "request_started",
+        "at": "2026-12-13T13:28:57.652Z"
+      },
+      {
+        "seq": 126,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
+        "event": "completed",
+        "at": "2026-12-13T13:28:57.584Z"
+      },
+      {
+        "seq": 125,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
+        "event": "answer_validated",
+        "at": "2026-12-13T13:28:57.440Z"
+      },
+      {
+        "seq": 124,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
+        "event": "retrieved:3",
+        "at": "2026-12-13T13:28:56.568Z"
+      },
+      {
+        "seq": 123,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
+        "event": "index_ready:7:new=0",
+        "at": "2026-12-13T13:28:56.522Z"
+      },
+      {
+        "seq": 122,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-3",
+        "event": "request_started",
+        "at": "2026-12-13T13:28:56.492Z"
+      },
+      {
+        "seq": 121,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
+        "event": "completed",
+        "at": "2026-12-13T13:28:56.434Z"
+      },
+      {
+        "seq": 120,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
+        "event": "answer_validated",
+        "at": "2026-12-13T13:28:56.370Z"
+      },
+      {
+        "seq": 119,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
+        "event": "retrieved:3",
+        "at": "2026-12-13T13:28:55.364Z"
+      },
+      {
+        "seq": 118,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
+        "event": "index_ready:7:new=0",
+        "at": "2026-12-13T13:28:55.280Z"
+      },
+      {
+        "seq": 117,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-2",
+        "event": "request_started",
+        "at": "2026-12-13T13:28:55.250Z"
+      },
+      {
+        "seq": 116,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "event": "completed",
+        "at": "2026-12-13T13:28:55.191Z"
+      },
+      {
+        "seq": 115,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "event": "answer_validated",
+        "at": "2026-12-13T13:28:55.126Z"
+      },
+      {
+        "seq": 114,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "event": "retrieved:3",
+        "at": "2026-12-13T13:28:53.283Z"
+      },
+      {
+        "seq": 113,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "event": "index_ready:7:new=0",
+        "at": "2026-12-13T13:28:53.217Z"
+      },
+      {
+        "seq": 112,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-1",
+        "event": "request_started",
+        "at": "2026-12-13T13:28:53.187Z"
+      },
+      {
+        "seq": 111,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "event": "repeat_cached",
+        "at": "2026-12-13T13:28:53.129Z"
+      },
+      {
+        "seq": 110,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "event": "completed",
+        "at": "2026-12-13T13:28:53.100Z"
+      },
+      {
+        "seq": 109,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "event": "answer_validated",
+        "at": "2026-12-13T13:28:53.031Z"
+      },
+      {
+        "seq": 108,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "event": "retrieved:3",
+        "at": "2026-12-13T13:28:51.203Z"
+      },
+      {
+        "seq": 107,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "event": "index_ready:7:new=0",
+        "at": "2026-12-13T13:28:50.983Z"
+      },
+      {
+        "seq": 106,
+        "operation_id": "rag-6b70eee6-3ca9-47ae-9845-99d88984aa75-0",
+        "event": "request_started",
+        "at": "2026-12-13T13:28:50.953Z"
+      },
       {
         "seq": 105,
         "operation_id": "rag-c0ddffdd-71cc-4b86-b7c0-66bb0a288849-4",
