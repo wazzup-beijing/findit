@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { median, summarizeStudy, validateTrial, trialsCsv } from '../src/lib/study.ts'
 
-const trial = (overrides = {}) => ({ id: 'test', participant: 'P01', audience: 'student', condition: 'A', task: 'deadline', order: 1, seconds: 40, preparationSeconds: 20, success: true, notes: '', recordedAt: '2026-12-13T00:00:00Z', ...overrides })
+const trial = (overrides = {}) => ({ id: 'test', participant: 'P01', audience: 'student', condition: 'A', task: 'meeting', order: 1, seconds: 40, preparationSeconds: 20, success: true, notes: '', recordedAt: '2026-12-13T00:00:00Z', ...overrides })
 
 test('no participants is not a successful hypothesis', () => {
   const result = summarizeStudy([])
@@ -15,7 +15,7 @@ test('uses median of individual reductions, retains incomplete participants', ()
   const rows = []
   for (const [i, a, b] of [[1, 100, 50], [2, 20, 10], [3, 10, 9], [4, 100, 50]]) {
     const participant = `P0${i}`
-    rows.push(trial({ participant, seconds: a }), trial({ participant, condition: 'B', task: 'consultation', order: 2, seconds: b }))
+    rows.push(trial({ participant, seconds: a, success: i !== 1 }), trial({ participant, condition: 'B', task: 'consultation', order: 2, seconds: b }))
   }
   rows.push(trial({ participant: 'P05' }))
   const result = summarizeStudy(rows)
@@ -24,6 +24,7 @@ test('uses median of individual reductions, retains incomplete participants', ()
   assert.equal(result.incompleteParticipants, 1)
   assert.equal(result.medianIndividualReduction, 0.5)
   assert.equal(result.criterionReached, true)
+  assert.equal(result.accuracyGain, 0.25)
   assert.equal(median([3, 1, 2, 4]), 2.5)
 })
 

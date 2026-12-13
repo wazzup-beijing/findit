@@ -3,7 +3,7 @@ export interface StudyTrial {
   participant: string
   audience: 'student' | 'young-professional'
   condition: 'A' | 'B'
-  task: 'deadline' | 'consultation'
+  task: 'meeting' | 'consultation'
   order: 1 | 2
   seconds: number
   preparationSeconds: number
@@ -12,7 +12,7 @@ export interface StudyTrial {
   recordedAt: string
 }
 
-export const STUDY_KEY = 'findit-hw3-study-v1'
+export const STUDY_KEY = 'findit-hw3-rag-study-v2'
 export const STUDY_CRITERION = 0.25
 
 export function median(values: number[]): number | null {
@@ -46,12 +46,16 @@ export function summarizeStudy(trials: StudyTrial[]) {
   const reduction = median(pairs.map(p => p.reduction))
   const successA = pairs.filter(p => p.aSuccess).length
   const successB = pairs.filter(p => p.bSuccess).length
-  const reached = reduction !== null && reduction >= STUDY_CRITERION && successB >= successA
+  const accuracyA = pairs.length ? successA / pairs.length : null
+  const accuracyB = pairs.length ? successB / pairs.length : null
+  const accuracyGain = pairs.length ? (successB - successA) / pairs.length : null
+  const reached = accuracyGain !== null && accuracyGain >= STUDY_CRITERION && (accuracyB ?? 0) >= 0.75
   return {
     participants: participants.length, completePairs: pairs.length,
     incompleteParticipants: participants.length - pairs.length,
     medianA: median(pairs.map(p => p.a)), medianB: median(pairs.map(p => p.b)),
     medianIndividualReduction: reduction, successA, successB,
+    accuracyA, accuracyB, accuracyGain,
     criterionReached: pairs.length ? reached : null,
     conclusion: !pairs.length ? 'Гипотеза не проверена: нет полных парных замеров.'
       : pairs.length < 4 ? 'Предварительные данные: меньше запланированных 4 участников.'

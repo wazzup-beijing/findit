@@ -9,10 +9,6 @@ type Tab = 'search' | 'files' | 'metrics' | 'study'
 
 const TABS: { id: Tab; label: string; icon: ReactElement }[] = [
   {
-    id: 'study', label: 'Проверка',
-    icon: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 3h6v6l5 10a1 1 0 0 1-1 2H5a1 1 0 0 1-1-2L9 9V3z" /><path d="M7 15h10M8 3h8" /></svg>,
-  },
-  {
     id: 'search',
     label: 'Поиск',
     icon: (
@@ -41,6 +37,10 @@ const TABS: { id: Tab; label: string; icon: ReactElement }[] = [
         <line x1="6" y1="20" x2="6" y2="14" />
       </svg>
     ),
+  },
+  {
+    id: 'study', label: 'Проверка',
+    icon: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 3h6v6l5 10a1 1 0 0 1-1 2H5a1 1 0 0 1-1-2L9 9V3z" /><path d="M7 15h10M8 3h8" /></svg>,
   },
 ]
 
