@@ -25,7 +25,13 @@ writeFileSync('.local/telegram-menu-backup.json', JSON.stringify({ at: new Date(
 const menuUrl = `${deploy.pagesUrl}?v=${deploy.sourceCommit.slice(0, 12)}`
 await call('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Открыть FindIT', web_app: { url: menuUrl } } })
 const menu = await call('getChatMenuButton', {})
-if (menu.web_app?.url !== menuUrl) throw new Error('Telegram menu verification failed.')
+const actualUrl = menu.web_app?.url ? new URL(menu.web_app.url) : null
+const expectedUrl = new URL(menuUrl)
+if (menu.type !== 'web_app' || !actualUrl || actualUrl.origin !== expectedUrl.origin || actualUrl.pathname !== expectedUrl.pathname) throw new Error('Telegram menu verification failed.')
+// Some Bot API responses return the canonical URL without the version query.
+// Verify the actual target serves the expected build rather than relying on query retention.
+const actualDeployment = await (await fetch(new URL(`deployment.json?verify=${Date.now()}`, actualUrl), { cache: 'no-store' })).json()
+if (actualDeployment.sourceCommit !== deploy.sourceCommit || actualDeployment.apiBaseUrl !== deploy.apiBaseUrl) throw new Error('The actual bot target is not serving this release.')
 const evidence = { ...deploy, verifiedAt: new Date().toISOString(), telegramMenu: menu, modelsReady: status.ready, anonymousDemoEnabled: false, note: 'Default bot menu updated. Existing open Mini Apps must be closed and reopened. Availability and compute details are recorded above.' }
 writeFileSync('docs/hw3/evidence/deployment.json', JSON.stringify(evidence, null, 2))
-console.log(JSON.stringify({ pagesUrl: deploy.pagesUrl, apiBaseUrl: deploy.apiBaseUrl, telegramMenuUrl: menuUrl, verified: true }))
+console.log(JSON.stringify({ pagesUrl: deploy.pagesUrl, apiBaseUrl: deploy.apiBaseUrl, telegramMenuUrl: menu.web_app.url, verified: true }))

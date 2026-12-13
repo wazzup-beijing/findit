@@ -1,0 +1,35 @@
+{
+  "kind": "REAL CLOUD WORKER → TELEGRAM; technical signed-initData fixture; synthetic text and configured private recipient",
+  "generatedAt": "2026-12-13T14:38:16.453Z",
+  "apiBaseUrl": "https://findit-api.findit-397a8bd6.workers.dev",
+  "input": {
+    "operationId": "cloud-message-06b8b562-067e-427e-a1d7-e55bc0dbb806",
+    "question": "во сколько и где мы встречаемся с друзьями",
+    "fileName": "chat-druzya-export.txt",
+    "chunkIndex": 0,
+    "excerpt": "2026-11-29 10:15 | Семин Роман: Напоминаю: встреча переносится на 18:30, Андрей задерживается с работы"
+  },
+  "sent": {
+    "operationId": "cloud-message-06b8b562-067e-427e-a1d7-e55bc0dbb806",
+    "status": "sent",
+    "messageId": 11,
+    "error": null,
+    "attempts": 1,
+    "createdAt": "2026-12-13T14:38:16.570Z",
+    "updatedAt": "2026-12-13T14:38:16.763Z",
+    "retryAt": null,
+    "repeated": false
+  },
+  "repeat": {
+    "operationId": "cloud-message-06b8b562-067e-427e-a1d7-e55bc0dbb806",
+    "status": "sent",
+    "messageId": 11,
+    "error": null,
+    "attempts": 1,
+    "createdAt": "2026-12-13T14:38:16.570Z",
+    "updatedAt": "2026-12-13T14:38:16.763Z",
+    "retryAt": null,
+    "repeated": true
+  },
+  "duplicateSuppressed": true
+}

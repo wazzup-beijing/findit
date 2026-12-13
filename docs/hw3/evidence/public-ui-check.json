@@ -1,0 +1,44 @@
+{
+  "kind": "Published GitHub Pages + real Cloudflare AI; temporary browser with a signed Telegram-context fixture, not a native Telegram session",
+  "generatedAt": "2026-12-13T14:38:24.875Z",
+  "pagesUrl": "https://wazzup-beijing.github.io/findit/",
+  "apiBaseUrl": "https://findit-api.findit-397a8bd6.workers.dev",
+  "passed": true,
+  "viewport": "375x812",
+  "answer": "Ответ по источникам\n\nIn 18:30, кофейня Точка на Ленина, 12\n\n@cf/meta/llama-3.3-70b-instruct-fp8-fast · 4474 мс · новых эмбеддингов: 0\n\nНомер запроса и поиск источников",
+  "requests": [
+    {
+      "origin": "https://wazzup-beijing.github.io",
+      "path": "/findit/",
+      "method": "GET"
+    },
+    {
+      "origin": "https://wazzup-beijing.github.io",
+      "path": "/findit/assets/index-BlfspnbJ.js",
+      "method": "GET"
+    },
+    {
+      "origin": "https://wazzup-beijing.github.io",
+      "path": "/findit/assets/index-8cj_5oWE.css",
+      "method": "GET"
+    },
+    {
+      "origin": "https://telegram.org",
+      "path": "/js/telegram-web-app.js",
+      "method": "GET"
+    },
+    {
+      "origin": "https://findit-api.findit-397a8bd6.workers.dev",
+      "path": "/api/rag/status",
+      "method": "GET"
+    },
+    {
+      "origin": "https://findit-api.findit-397a8bd6.workers.dev",
+      "path": "/api/rag/ask",
+      "method": "POST"
+    }
+  ],
+  "errors": [],
+  "localBackendRequests": 0,
+  "humanParticipants": 0
+}
