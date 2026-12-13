@@ -38,6 +38,8 @@ test('rejects invented citations, unknown sources and unsupported answer structu
     { answer: 'At 18:00', insufficientEvidence: false, citations: [{ sourceId: 'S9', quote: '18:00' }] },
     { answer: 'At 18:00', insufficientEvidence: false, citations: [] },
     null,
+    { answer: '28 ноября в 18:00', insufficientEvidence: false, citations: [{ sourceId: 'S1', quote: 'Встречаемся в 18:00' }] },
+    { answer: 'В 20:00', insufficientEvidence: false, citations: [{ sourceId: 'S1', quote: 'Встречаемся в 18:00' }] },
   ]) assert.equal(validateAnswer(bad, sources).insufficientEvidence, true)
   const valid = validateAnswer({ answer: 'В 18:00', insufficientEvidence: false, citations: [{ sourceId: 'S1', quote: 'Встречаемся в 18:00' }] }, sources)
   assert.equal(valid.citations[0].fileName, 'chat.txt')

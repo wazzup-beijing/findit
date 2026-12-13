@@ -42,6 +42,12 @@ export function validateAnswer(output, sources) {
     if (!source || typeof citation.quote !== 'string' || !citation.quote.trim() || citation.quote.length > 500 || !source.text.includes(citation.quote)) return refusal
     citations.push({ sourceId: source.sourceId, chunkId: source.id, fileId: source.fileId, fileName: source.fileName, chunkIndex: source.idx, quote: citation.quote })
   }
+  // Message timestamps do not prove an event date. Reject invented natural-language dates
+  // and clock times even when another portion of the answer has a real citation.
+  const citedText = citations.map(c => c.quote).join('\n').toLowerCase()
+  const dates = output.answer.toLowerCase().match(/\b\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)(?:\s+\d{4}(?:\s+года)?)?/g) ?? []
+  const times = output.answer.match(/\b\d{1,2}:\d{2}\b/g) ?? []
+  if ([...dates, ...times].some(fact => !citedText.includes(fact))) return refusal
   return { answer: output.answer.trim(), insufficientEvidence: false, citations }
 }
 
@@ -109,9 +115,16 @@ export function createRag({ provider, dbPath = ':memory:' }) {
           const [queryVector] = await provider.embed([input.question])
           sources = retrieve(input.question, input.chunks, vectors, queryVector)
           log(owner, id, `retrieved:${sources.length}`)
-          const generated = await provider.generate(input.question, sources.map(({ sourceId, fileName, idx, text }) => ({ sourceId, fileName, fragment: idx + 1, text })))
+          const context = sources.map(({ sourceId, fileName, idx, text }) => ({ sourceId, fileName, fragment: idx + 1, text }))
+          let generated = await provider.generate(input.question, context)
           usage = generated.usage
           answer = validateAnswer(generated.output, sources)
+          if (answer.insufficientEvidence && generated.output?.insufficientEvidence === false) {
+            log(owner, id, 'validation_retry')
+            generated = await provider.generate(input.question, context, true)
+            usage = { promptTokens: (usage.promptTokens ?? 0) + (generated.usage.promptTokens ?? 0), outputTokens: (usage.outputTokens ?? 0) + (generated.usage.outputTokens ?? 0) }
+            answer = validateAnswer(generated.output, sources)
+          }
           log(owner, id, answer.insufficientEvidence ? 'answer_withheld' : 'answer_validated')
         }
         const result = { operationId: id, ...answer, sources, durationMs: Math.round(performance.now() - started), indexedChunks: input.chunks.length, newEmbeddings: missing.length, chatModel: provider.chatModel, embeddingModel: provider.embeddingModel, usage, repeated: false }
