@@ -1,0 +1,20 @@
+{
+  "apiBaseUrl": "https://findit-api.findit-397a8bd6.workers.dev",
+  "pagesUrl": "https://wazzup-beijing.github.io/findit/",
+  "provider": "cloudflare-workers",
+  "compute": "Cloudflare Workers AI, independent of the local computer",
+  "auth": "signed-telegram-initData",
+  "deployedAt": "2026-12-13T14:32:52.691Z",
+  "localOnly": false,
+  "configuredModels": {
+    "ready": true,
+    "localOnly": false,
+    "provider": "Cloudflare Workers AI",
+    "embeddingModel": "@cf/baai/bge-m3",
+    "chatModel": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "maxChunks": 64
+  },
+  "anonymousStatus": 401,
+  "liveModelBenchmarkCompleted": true,
+  "benchmarkGeneratedAt": "2026-12-13T14:33:31.340Z"
+}

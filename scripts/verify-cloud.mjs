@@ -42,4 +42,6 @@ for (const [i, item] of cases.entries()) {
 }
 const output = { kind: 'REAL CLOUDFLARE WORKERS AI CHECK; technical signed-initData fixture; no human participants', generatedAt: new Date().toISOString(), apiBaseUrl: deployment.apiBaseUrl, localComputerRequiredByDeployedService: false, corpus: { synthetic: true, files: 4, chunks: chunks.length }, results, passed: results.filter(r => r.passed).length, cases: cases.length, humanParticipants: 0 }
 writeFileSync('docs/hw3/evidence/cloud-live.json', JSON.stringify(output, null, 2))
+const provisioned = JSON.parse(readFileSync('docs/hw3/evidence/cloud-deployment.json', 'utf8'))
+if (provisioned.apiBaseUrl === deployment.apiBaseUrl) writeFileSync('docs/hw3/evidence/cloud-deployment.json', JSON.stringify({ ...provisioned, liveModelBenchmarkCompleted: output.passed === output.cases, benchmarkGeneratedAt: output.generatedAt }, null, 2))
 if (output.passed !== output.cases) { console.error('Cloud quality check has failures. Review evidence before switching the bot.'); process.exitCode = 1 }
