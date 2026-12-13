@@ -15,7 +15,7 @@ const oldChunks = chunks.map(c => ({ id: c.id, file_id: c.fileId, user_id: 'tech
 const fileNames = new Map(chunks.map(c => [c.fileId, c.fileName]))
 const cases = [
   { question: 'во сколько и где мы встречаемся с друзьями', expected: ['18:30', 'ленина', '12'], file: 'chat-druzya-export.txt' },
-  { question: 'На какое время в итоге перенесли посиделки и по какому адресу собираемся?', expected: ['18:30', 'ленина', '12'], file: 'chat-druzya-export.txt' },
+  { question: 'На какое время в итоге перенесли посиделки и по какому адресу собираемся?', expected: ['18:30', 'ленина', '12'], forbidden: ['28 ноября'], file: 'chat-druzya-export.txt' },
   { question: 'Когда и в каком кабинете можно обсудить выпускную работу с руководителем?', expected: ['вторник', '16:00', '305'], file: 'konspekt-kursovaya.md' },
   { question: 'До какого числа сдать черновик главы 1?', expected: ['15 декабря'], file: 'konspekt-kursovaya.md' },
   { question: 'Какой пароль от Wi-Fi в кофейне Точка?', expected: [], file: null, mustAbstain: true },
@@ -33,7 +33,7 @@ try {
     const lexicalMs = performance.now() - t0
     const result = await rag.ask('technical-check', request)
     const text = result.answer.toLowerCase()
-    const passed = item.mustAbstain ? result.insufficientEvidence : !result.insufficientEvidence && item.expected.every(part => text.includes(part)) && result.citations.some(c => c.fileName === item.file)
+    const passed = item.mustAbstain ? result.insufficientEvidence : !result.insufficientEvidence && item.expected.every(part => text.includes(part)) && !(item.forbidden ?? []).some(part => text.includes(part)) && result.citations.some(c => c.fileName === item.file)
     const baselineText = lexical.map(h => h.excerpt).join(' ').toLowerCase()
     const baselinePassed = item.mustAbstain ? lexical.length === 0 : item.expected.every(part => baselineText.includes(part)) && lexical.some(h => fileNames.get(h.chunk.file_id) === item.file)
     results.push({ ...item, ragPassed: passed, lexicalContainsExpectedFact: baselinePassed, lexicalMs, lexical, rag: result })
