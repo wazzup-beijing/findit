@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useStore } from '../lib/store'
 import { haptic } from '../lib/telegram'
 import { highlight } from '../lib/search'
+import SendFragment from '../components/SendFragment'
 
 export default function SearchPage() {
   const { ask, results, busy, files, error, clearError } = useStore()
@@ -76,6 +77,7 @@ export default function SearchPage() {
                     <span className="muted small">{h.position}</span>
                   </div>
                   <p className="hit-excerpt" dangerouslySetInnerHTML={{ __html: highlight(h.excerpt, r.question) }} />
+                  <SendFragment input={{ operationId: `fragment-${r.id}-${h.chunk.id}`, question: r.question, fileName: h.fileName, chunkIndex: h.chunk.idx, excerpt: h.excerpt }} />
                 </article>
               ))}
             </>

@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+.delivery { border-top: 1px solid var(--tg-border); padding-top: 12px; margin-top: 12px; }
+.delivery-success { color: #87d6a0; }
+.operation-id { overflow-wrap: anywhere; }
+.action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.delivery-log { padding-left: 20px; }
+.delivery-log li + li { margin-top: 12px; }
+
 /* FindIT: тема в стиле Telegram (темная), мобильный мини-апп */
 
 :root {

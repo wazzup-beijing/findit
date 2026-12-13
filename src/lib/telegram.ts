@@ -8,6 +8,7 @@ interface TgUser {
 }
 
 interface TgWebApp {
+  initData?: string
   initDataUnsafe?: { user?: TgUser }
   colorScheme?: 'light' | 'dark'
   ready?: () => void

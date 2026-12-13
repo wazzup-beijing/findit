@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useStore } from '../lib/store'
 import type { EventRecord } from '../lib/storage'
+import DeliveryJournal from '../components/DeliveryJournal'
 
 interface Metric {
   title: string
@@ -131,6 +132,7 @@ export default function MetricsPage() {
           ))}
         </ul>
       </div>
+      <DeliveryJournal />
     </div>
   )
 }
