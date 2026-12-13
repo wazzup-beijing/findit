@@ -8,6 +8,17 @@
 .action-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .delivery-log { padding-left: 20px; }
 .delivery-log li + li { margin-top: 12px; }
+[hidden] { display: none !important; }
+.study-form { display: flex; flex-direction: column; gap: 14px; }
+.study-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.study-fields label, .study-form > label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; }
+.study-form .check-label { flex-direction: row; align-items: flex-start; gap: 8px; }
+.study-fields .input, .study-form textarea { width: 100%; min-width: 0; }
+.study-form textarea { min-height: 80px; resize: vertical; font: inherit; }
+.table-scroll { overflow-x: auto; margin-top: 16px; }
+.study-table { border-collapse: collapse; width: 100%; font-size: .8rem; }
+.study-table td, .study-table th { padding: 8px; text-align: left; border-bottom: 1px solid var(--tg-border); }
+.study-table caption { text-align: left; padding-bottom: 8px; }
 
 /* FindIT: тема в стиле Telegram (темная), мобильный мини-апп */
 

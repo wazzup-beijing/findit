@@ -3,10 +3,15 @@ import { StoreProvider, useStore } from './lib/store'
 import SearchPage from './pages/SearchPage'
 import FilesPage from './pages/FilesPage'
 import MetricsPage from './pages/MetricsPage'
+import StudyPage from './pages/StudyPage'
 
-type Tab = 'search' | 'files' | 'metrics'
+type Tab = 'search' | 'files' | 'metrics' | 'study'
 
 const TABS: { id: Tab; label: string; icon: ReactElement }[] = [
+  {
+    id: 'study', label: 'Проверка',
+    icon: <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M9 3h6v6l5 10a1 1 0 0 1-1 2H5a1 1 0 0 1-1-2L9 9V3z" /><path d="M7 15h10M8 3h8" /></svg>,
+  },
   {
     id: 'search',
     label: 'Поиск',
@@ -55,9 +60,10 @@ function Shell() {
   return (
     <div className="shell">
       <main className="content">
-        {tab === 'search' && <SearchPage />}
-        {tab === 'files' && <FilesPage />}
-        {tab === 'metrics' && <MetricsPage />}
+        <div hidden={tab !== 'search'}><SearchPage /></div>
+        <div hidden={tab !== 'files'}><FilesPage /></div>
+        <div hidden={tab !== 'metrics'}><MetricsPage /></div>
+        <div hidden={tab !== 'study'}><StudyPage /></div>
       </main>
       <nav className="tabbar" aria-label="Основная навигация">
         {TABS.map((t) => (
