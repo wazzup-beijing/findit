@@ -1,0 +1,15 @@
+{
+  "name": "findit-api",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "DB", "database_name": "findit-hw3", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://wazzup-beijing.github.io",
+    "CHAT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "EMBEDDING_MODEL": "@cf/baai/bge-m3",
+    "MAX_DAILY_RAG_REQUESTS": "20"
+  }
+}

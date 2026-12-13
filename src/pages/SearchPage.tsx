@@ -4,18 +4,19 @@ import { haptic } from '../lib/telegram'
 import { highlight } from '../lib/search'
 import SendFragment from '../components/SendFragment'
 import { ragRequest, type SearchMode } from '../lib/rag'
+import { isRemoteApi } from '../lib/api'
 
 export default function SearchPage() {
   const { ask, results, busy, files, error, clearError } = useStore()
   const [question, setQuestion] = useState('')
   const [mode, setMode] = useState<SearchMode>('rag')
   const [last, setLast] = useState<{ question: string; mode: SearchMode; id: string } | null>(null)
-  const [modelStatus, setModelStatus] = useState('RAG работает через локальные модели Ollama. Первый запрос может занять больше времени из-за загрузки моделей.')
+  const [modelStatus, setModelStatus] = useState(isRemoteApi ? 'RAG обращается к серверу моделей. Проверить его готовность можно кнопкой ниже.' : 'RAG работает через локальные модели Ollama. Первый запрос может занять больше времени из-за загрузки моделей.')
 
   async function checkModels() {
     try {
-      const status = await ragRequest<{ ready: boolean; chatModel: string; embeddingModel: string }>('status')
-      setModelStatus(status.ready ? `Модели готовы: ${status.embeddingModel} + ${status.chatModel}.` : `Запустите Ollama и скачайте модели ${status.embeddingModel} и ${status.chatModel}.`)
+      const status = await ragRequest<{ ready: boolean; chatModel: string; embeddingModel: string; provider?: string; maxChunks?: number }>('status')
+      setModelStatus(status.ready ? `Модели готовы: ${status.embeddingModel} + ${status.chatModel}.${status.provider ? ` Сервис: ${status.provider}.` : ''}${status.maxChunks ? ` Лимит: ${status.maxChunks} фрагмента.` : ''}` : isRemoteApi ? 'Облачный сервер пока не готов. Повторите проверку позже.' : `Запустите Ollama и скачайте модели ${status.embeddingModel} и ${status.chatModel}.`)
     } catch (e) { setModelStatus((e as Error).message) }
   }
 
@@ -56,7 +57,7 @@ export default function SearchPage() {
         <label><input type="radio" name="search-mode" checked={mode === 'rag'} onChange={() => setMode('rag')} /> RAG · ответ с цитатами</label>
         <label><input type="radio" name="search-mode" checked={mode === 'lexical'} onChange={() => setMode('lexical')} /> TF-IDF · исходный поиск</label>
       </fieldset>
-      {mode === 'rag' && <div className="small muted"><p role="status">{modelStatus}</p><button className="btn btn-ghost" type="button" onClick={() => void checkModels()}>Проверить модели</button><p>Текст обрабатывается локальной Ollama. Хранилище файлов показано на вкладке «Файлы». Если используется Supabase, файлы также хранятся в нем.</p></div>}
+      {mode === 'rag' && <div className="small muted"><p role="status">{modelStatus}</p><button className="btn btn-ghost" type="button" onClick={() => void checkModels()}>Проверить модели</button><p>{isRemoteApi ? 'Текст отправляется серверу RAG для поиска и формирования ответа.' : 'Текст обрабатывается локальной Ollama.'} Хранилище файлов показано на вкладке «Файлы». Если используется Supabase, файлы также хранятся в нем.</p></div>}
       {busy && <p className="small" role="status">Ищем и проверяем источники…</p>}
 
       {error && (
